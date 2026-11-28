@@ -9,6 +9,7 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 - **Eight original fighters plus a boss.** Each has different stats, a projectile, an uppercut-type move, a rush, a unique Overdrive super and a themed finisher
 - **Arcade mode.** Four CPU fights that get harder, then The Magistrate, a boss with armor. Includes VS screens, a score, continues and an ending
 - **Survival mode.** One round per fight, your health carries over with a partial heal, the CPU gets harder, and the boss shows up every fifth fight
+- **Trials mode.** Five combo challenges for each fighter (40 in all), with an on-screen step checklist and saved progress. A test script has completed every one
 - **Versus CPU** (Easy / Normal / Hard), **2 players** on one keyboard and **Training** mode (input display, combo damage, and a dummy that can stand, block or fight)
 - **Fighting-game systems:**
   - Motion inputs and a move buffer
@@ -22,6 +23,10 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 - **Win quotes**, and an Arcade ending for each fighter
 - **Best scores** for Arcade and Survival, saved in your browser
 - **Installable PWA** that works offline once you've loaded it
+- **Stage Verdicts.** Stage finishers on Iron Foundry, Glacier Pass, Catacomb Gate (the floor opens into a pit) and on Sky Terrace and Launch Pad (the loser is blasted off-screen)
+- **SP button.** One-button specials for touch and new players. The motion inputs still work
+- **Move lists** for each fighter: press H on the select screen, or pause during a fight
+- **Demo mode.** Leave the title screen alone for 15 seconds to watch two CPUs fight
 - **Verdict finishers.** Win the deciding round and the loser stands dazed. Press back, forward + Heavy to shatter them
 - **Nine stages**, procedural music for each stage, synthesized effects and a speech-synthesis announcer
 - **Controls:** keyboard, gamepad and on-screen touch
@@ -34,11 +39,12 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 | Punch (P) | `F` or `J` | `,` or `Num 1` |
 | Kick (K) | `G` or `K` | `.` or `Num 2` |
 | Heavy (H) | `H` or `L` | `/` or `Num 3` |
+| Special (SP) | `R` or `U` | `'` or `Num 4` |
 | Block | Hold away from your opponent | Same |
 | Dash / backdash | Tap forward or back twice | Same |
 | Alt color (select screen) | Lock in with `G` | Lock in with `.` |
 
-Other keys: `Esc` pauses, `Q` quits from pause, `M` mutes all audio and `T` switches the training dummy. Gamepad: X punches, A kicks, Y/B heavy. The title menu has separate Music and Sound toggles.
+Other keys: `Esc` pauses, `Q` quits from pause, `M` mutes all audio and `T` switches the training dummy. Gamepad: X punches, A kicks, Y/B heavy, LB special. The title menu has separate Music and Sound toggles.
 
 ## Move list
 
@@ -55,6 +61,8 @@ Directions assume you are facing right.
 | ↓ + K | Sweep (low, knockdown) |
 | → + H, up close | Throw. Press P or H as you're grabbed to tech it |
 | ← → + H | Verdict finisher (deciding round only) |
+| ↓ ↓ + K | Stage Verdict, on stages that have one |
+| SP | Projectile. → + SP rush, ↓ + SP uppercut, ← + SP super (full meter), ↓ + SP during the verdict for a Stage Verdict |
 
 ## Roster
 
@@ -78,6 +86,9 @@ flowchart LR
   Select -->|Versus / 2P / Training| Intro[Round intro]
   Select -->|Arcade| VS[VS screen]
   Select -->|Survival| Intro
+  Select -->|Trials| Trials[Trials: dummy + checklist]
+  Title -->|15 s idle| Demo[CPU vs CPU demo]
+  Demo -->|Any button| Title
   VS --> Intro
   Intro --> Fight
   Fight -->|KO| KO
@@ -85,6 +96,8 @@ flowchart LR
   KO -->|Not the deciding round| RoundEnd
   KO -->|Deciding round| Verdict[Loser dazed]
   Verdict -->|Back, Forward + H| Exec[Finisher]
+  Verdict -->|Down, Down + K| StageExec[Stage Verdict]
+  StageExec --> RoundEnd
   Verdict -->|Normal hit or timeout| KO
   Exec --> RoundEnd
   RoundEnd -->|No one has 2 wins| Intro

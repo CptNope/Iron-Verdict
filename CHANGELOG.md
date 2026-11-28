@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 — 2026-11-28
+
+### Added
+- **Trials mode**: five combo challenges for each fighter, with a step checklist, combo damage and saved progress. A headless test script has completed all 40
+- **Stage Verdicts** (↓ ↓ + K during the verdict): fiery, icy and spectral pits on Iron Foundry, Glacier Pass and Catacomb Gate, and blast-offs on Sky Terrace and Launch Pad
+- **SP button** for one-button specials (keyboard R/U and '/Num 4, gamepad LB, and an SP button on the touch controls)
+- Move lists for each fighter on the select screen (press H) and in the pause menu
+- A CPU vs CPU demo that starts after 15 seconds on the title screen
+- The CPU sometimes picks a Stage Verdict when it wins
+
+### Changed
+- Gravel's Mountain Breaker starts faster, so it combos from a heavy punch
+- Brandt's Iron Lariat reaches further
+
 ## 0.3.0 — 2026-11-28
 
 ### Added
