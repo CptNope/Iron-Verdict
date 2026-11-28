@@ -6,8 +6,9 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 
 ## Features
 
-- **Six original fighters plus a boss.** Each has different stats, a projectile, an uppercut-type move, a rush, a unique Overdrive super and a themed finisher
+- **Eight original fighters plus a boss.** Each has different stats, a projectile, an uppercut-type move, a rush, a unique Overdrive super and a themed finisher
 - **Arcade mode.** Four CPU fights that get harder, then The Magistrate, a boss with armor. Includes VS screens, a score, continues and an ending
+- **Survival mode.** One round per fight, your health carries over with a partial heal, the CPU gets harder, and the boss shows up every fifth fight
 - **Versus CPU** (Easy / Normal / Hard), **2 players** on one keyboard and **Training** mode (input display, combo damage, and a dummy that can stand, block or fight)
 - **Fighting-game systems:**
   - Motion inputs and a move buffer
@@ -17,8 +18,12 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
   - Throws you can tech, and command grabs
   - Lows to crouch-block and jump-ins to stand-block
   - Counter hits, armor and chip damage
+- **Alternate colors** (lock in with Kick). Mirror matches get the alternate colors automatically
+- **Win quotes**, and an Arcade ending for each fighter
+- **Best scores** for Arcade and Survival, saved in your browser
+- **Installable PWA** that works offline once you've loaded it
 - **Verdict finishers.** Win the deciding round and the loser stands dazed. Press back, forward + Heavy to shatter them
-- **Seven stages**, procedural music for each stage, synthesized effects and a speech-synthesis announcer
+- **Nine stages**, procedural music for each stage, synthesized effects and a speech-synthesis announcer
 - **Controls:** keyboard, gamepad and on-screen touch
 
 ## Controls
@@ -31,6 +36,7 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 | Heavy (H) | `H` or `L` | `/` or `Num 3` |
 | Block | Hold away from your opponent | Same |
 | Dash / backdash | Tap forward or back twice | Same |
+| Alt color (select screen) | Lock in with `G` | Lock in with `.` |
 
 Other keys: `Esc` pauses, `Q` quits from pause, `M` mutes all audio and `T` switches the training dummy. Gamepad: X punches, A kicks, Y/B heavy. The title menu has separate Music and Sound toggles.
 
@@ -40,7 +46,8 @@ Directions assume you are facing right.
 
 | Input | Move |
 |---|---|
-| ↓ ↘ → + P | Projectile |
+| ↓ ↘ → + P | Projectile (Sable's line pulls her in on hit) |
+| ↓ ↘ → + K | Juno only: Sky Orb, an anti-air projectile |
 | → ↓ ↘ + P | Rising uppercut, invincible on startup (Brandt: spinning lariat) |
 | ↓ ↙ ← + K | Rush (Nyx teleports, Zeph passes through, Brandt does a command grab) |
 | ↓ ↘ → + H | Overdrive super (needs a full meter) |
@@ -59,6 +66,8 @@ Directions assume you are facing right.
 | Nyx | Quick ninja | Night Star | Shadow Step (teleport) | Eclipse Ray: a screen-wide beam | Blades |
 | Brandt | Grappler | Frost Wave (hits low) | Avalanche Drop (command grab) | Glacier Piledriver: a super grab | Ice prison |
 | Zeph | Air mobility, double jump | Gale Cutter | Tailwind (passes through) | Tempest: a traveling multi-hit tornado | Cyclone |
+| Sable | Long reach, chains | Grapple Line (pulls her to you) | Grave Slide (hits low) | Grave Chains: chains burst from the floor and travel across it | Chain bind |
+| Juno | Robot zoner, hovers | Plasma Orb / Sky Orb | Rocket Fist (long range) | Satellite Strike: an orbital laser that tracks the opponent | Orbital beam |
 | The Magistrate | Arcade boss | Gavel Throw | Adjourn (armored) | Final Judgment | Giant gavel |
 
 ## How it works
@@ -68,6 +77,7 @@ flowchart LR
   Title --> Select[Character select]
   Select -->|Versus / 2P / Training| Intro[Round intro]
   Select -->|Arcade| VS[VS screen]
+  Select -->|Survival| Intro
   VS --> Intro
   Intro --> Fight
   Fight -->|KO| KO
@@ -83,6 +93,8 @@ flowchart LR
   Next -->|No| VS
   Next -->|Yes| Ending
   RoundEnd -->|Arcade, you lost| Continue
+  RoundEnd -->|Survival, you won| Intro
+  RoundEnd -->|Survival, you lost| Over
   Continue -->|Yes| Intro
   Continue -->|No| Title
 ```
@@ -115,6 +127,10 @@ flowchart LR
 ```
 
 Fighters are skeletons with eleven pose angles (torso, head, two arms and two legs). Poses are blended every frame. A tapered "capsule" is drawn for each limb. Attack hitboxes follow the actual fist or foot joint, and hurtboxes are built from the body joints, so a crouch or a kick changes what can be hit. Each CPU difficulty level sets the CPU's reaction time, how often it blocks, how aggressive it is and how often it techs throws. The boss uses a fourth level, harder than Hard.
+
+## Install it
+
+Open the GitHub Pages site in Chrome, Edge or Safari and use **Install app** (or **Add to Home Screen** on a phone). A service worker (`sw.js`) caches the game the first time it loads, so it runs offline after that. The page is fetched network-first, so new releases show up the next time you're online.
 
 ## License
 

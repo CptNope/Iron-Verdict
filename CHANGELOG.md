@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 — 2026-11-28
+
+### Added
+- **Sable**, a chain fighter. Her Grapple Line pulls her to the opponent on hit, so she can follow up. She also has a long-reach chain heavy punch, a Chain Whirl, a low Grave Slide, the Grave Chains super and a chain-bind finisher
+- **Juno**, a robot zoner. She hovers if you hold up while falling, and has a Plasma Orb, an anti-air Sky Orb (↓ ↘ → + K), a Thruster uppercut, a long-range Rocket Fist, the Satellite Strike orbital-laser super and an orbital-beam finisher
+- Two stages: Catacomb Gate and Launch Pad
+- **Survival mode**: one round per fight with health carried over, the CPU gets harder as you go, and the boss shows up every fifth fight
+- Alternate colors for every fighter (lock in with Kick). Mirror matches use them automatically
+- Win quotes, and an Arcade ending for each fighter
+- Best Arcade score and best Survival streak, saved in the browser and shown on the title screen
+- Installable PWA: web app manifest, icons and an offline service worker for GitHub Pages
+
+### Changed
+- Character select is now a 4 × 2 grid
+- The CPU uses Juno's Sky Orb against jump-ins and doesn't throw Sable's short-range line from full screen
+
 ## 0.2.0 — 2026-11-28
 
 ### Added

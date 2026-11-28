@@ -1,0 +1,16 @@
+{
+  "name": "Iron Verdict",
+  "short_name": "Iron Verdict",
+  "description": "A vector-graphics 2D fighting game with original fighters, supers and finishers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#18161c",
+  "theme_color": "#f4b733",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
