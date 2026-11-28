@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.0 — 2026-11-28
+
+### Added
+- **Brandt**, a grappler with the Frost Wave (hits low), Iron Lariat, an Avalanche Drop command grab and the Glacier Piledriver super grab
+- **Zeph**, with a double jump, Gale Cutter, Cyclone, the Tailwind pass-through rush and the Tempest tornado super
+- **The Magistrate**, the Arcade boss: bigger, tougher, with an armored heavy punch, a Gavel Throw and the Final Judgment beam
+- A unique Overdrive super for every fighter: punch barrage (Kai), fire spin (Rhea), full-screen quake (Gravel), beam (Nyx), super grab (Brandt), tornado (Zeph)
+- New finishers: an ice prison (Brandt), a cyclone (Zeph) and a giant gavel (Magistrate)
+- **Arcade mode**: four CPU fights that get harder plus the boss, VS screens, a score, a continue countdown and an ending
+- Three stages: Glacier Pass, Sky Terrace and High Court
+- Procedural music for each stage, with separate Music and Sound toggles
+- Dashes and backdashes (the backdash is briefly invincible)
+- Wall bounces from rushes and heavy counter hits
+- Throw techs
+- Training mode now shows an input display, the current combo's hits and damage, and your best combo
+
+### Changed
+- Character select is now a 3 × 2 grid
+- The CPU punishes unsafe moves it blocks, uses reversals on wake-up, dashes, finishes combos with supers and techs throws
+
 ## 0.1.0 — 2026-11-28
 
 First playable version.

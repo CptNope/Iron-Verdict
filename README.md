@@ -1,21 +1,25 @@
 # Iron Verdict
 
-A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter and Mortal Kombat. Everything is drawn in code with vector graphics: no image files and no build step. It's a single `index.html`.
+A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter and Mortal Kombat. Everything is drawn in code with vector graphics, and all the music and sound is synthesized in code. There are no image or audio files and no build step. It's a single `index.html`.
 
-## Play
-
-Open `index.html` in a browser. To host it, turn on GitHub Pages for the `main` branch (root folder).
+**Play:** https://cptnope.github.io/Iron-Verdict/
 
 ## Features
 
-- Four original fighters, each with different stats, a projectile, a rising uppercut, a rush move and an Overdrive super
-- Motion inputs (quarter-circle, uppercut-style, back-quarter-circle), a move buffer, chains (P → K → H) and special cancels
-- Launchers and juggles, a sweep that must be blocked low, jump-ins that must be blocked standing, throws, counter hits and armor
-- Best-of-three rounds, a 99-second timer, time-over decisions and FLAWLESS wins
-- **Verdict finisher:** win the deciding round and the loser stands dazed. Press back, forward + Heavy to shatter them. Each fighter has a themed version (lightning, fire, stone spikes, blades)
-- Modes: 1P vs CPU (Easy / Normal / Hard), 2P on one keyboard, and Training (the dummy can stand, block or fight back)
-- Four stages, synthesized Web Audio sound effects and a speech-synthesis announcer
-- Keyboard, gamepad and on-screen touch controls
+- **Six original fighters plus a boss.** Each has different stats, a projectile, an uppercut-type move, a rush, a unique Overdrive super and a themed finisher
+- **Arcade mode.** Four CPU fights that get harder, then The Magistrate, a boss with armor. Includes VS screens, a score, continues and an ending
+- **Versus CPU** (Easy / Normal / Hard), **2 players** on one keyboard and **Training** mode (input display, combo damage, and a dummy that can stand, block or fight)
+- **Fighting-game systems:**
+  - Motion inputs and a move buffer
+  - Chains (P → K → H) and cancels into specials or supers
+  - Dashes and backdashes
+  - Launchers and juggles, plus wall bounces
+  - Throws you can tech, and command grabs
+  - Lows to crouch-block and jump-ins to stand-block
+  - Counter hits, armor and chip damage
+- **Verdict finishers.** Win the deciding round and the loser stands dazed. Press back, forward + Heavy to shatter them
+- **Seven stages**, procedural music for each stage, synthesized effects and a speech-synthesis announcer
+- **Controls:** keyboard, gamepad and on-screen touch
 
 ## Controls
 
@@ -26,8 +30,9 @@ Open `index.html` in a browser. To host it, turn on GitHub Pages for the `main` 
 | Kick (K) | `G` or `K` | `.` or `Num 2` |
 | Heavy (H) | `H` or `L` | `/` or `Num 3` |
 | Block | Hold away from your opponent | Same |
+| Dash / backdash | Tap forward or back twice | Same |
 
-Other keys: `Esc` pauses, `Q` quits from pause, `M` mutes and `T` switches the training dummy. Gamepad: X punches, A kicks, Y/B heavy.
+Other keys: `Esc` pauses, `Q` quits from pause, `M` mutes all audio and `T` switches the training dummy. Gamepad: X punches, A kicks, Y/B heavy. The title menu has separate Music and Sound toggles.
 
 ## Move list
 
@@ -36,29 +41,34 @@ Directions assume you are facing right.
 | Input | Move |
 |---|---|
 | ↓ ↘ → + P | Projectile |
-| → ↓ ↘ + P | Rising uppercut (invincible on startup) |
-| ↓ ↙ ← + K | Rush (Nyx teleports behind the opponent) |
+| → ↓ ↘ + P | Rising uppercut, invincible on startup (Brandt: spinning lariat) |
+| ↓ ↙ ← + K | Rush (Nyx teleports, Zeph passes through, Brandt does a command grab) |
 | ↓ ↘ → + H | Overdrive super (needs a full meter) |
 | ↓ + H | Launcher |
 | ↓ + K | Sweep (low, knockdown) |
-| → + H, up close | Throw |
+| → + H, up close | Throw. Press P or H as you're grabbed to tech it |
 | ← → + H | Verdict finisher (deciding round only) |
 
 ## Roster
 
-| Fighter | Style | Projectile | Uppercut | Rush | Super |
+| Fighter | Style | Projectile | Rush | Overdrive super | Finisher |
 |---|---|---|---|---|---|
-| Kai Volt | Balanced boxer | Arc Bolt | Rising Current | Surge Kick | Thunder Verdict |
-| Rhea Ember | Fast, lighter hits | Flame Disc | Phoenix Rise | Blaze Rush | Inferno Waltz |
-| Gravel | Slow, heavy, more health | Boulder Toss | Quarry Spike | Shoulder Charge (armored) | Mountain Breaker |
-| Nyx | Quick ninja | Night Star | Moon Reaper | Shadow Step (teleport) | Eclipse Ray |
+| Kai Volt | Balanced boxer | Arc Bolt | Surge Kick | Thunder Verdict: a dash into a 10-hit punch barrage | Lightning |
+| Rhea Ember | Fast, lighter hits | Flame Disc | Blaze Rush | Inferno Waltz: a spinning fire rush | Fire pillar |
+| Gravel | Slow, heavy, more health | Boulder Toss | Shoulder Charge (armored) | Mountain Breaker: a full-screen quake (crouch-block it) | Stone spikes |
+| Nyx | Quick ninja | Night Star | Shadow Step (teleport) | Eclipse Ray: a screen-wide beam | Blades |
+| Brandt | Grappler | Frost Wave (hits low) | Avalanche Drop (command grab) | Glacier Piledriver: a super grab | Ice prison |
+| Zeph | Air mobility, double jump | Gale Cutter | Tailwind (passes through) | Tempest: a traveling multi-hit tornado | Cyclone |
+| The Magistrate | Arcade boss | Gavel Throw | Adjourn (armored) | Final Judgment | Giant gavel |
 
 ## How it works
 
 ```mermaid
 flowchart LR
   Title --> Select[Character select]
-  Select --> Intro[Round intro]
+  Select -->|Versus / 2P / Training| Intro[Round intro]
+  Select -->|Arcade| VS[VS screen]
+  VS --> Intro
   Intro --> Fight
   Fight -->|KO| KO
   Fight -->|Timer hits 0| RoundEnd[Round end]
@@ -68,24 +78,43 @@ flowchart LR
   Verdict -->|Normal hit or timeout| KO
   Exec --> RoundEnd
   RoundEnd -->|No one has 2 wins| Intro
-  RoundEnd -->|Someone has 2 wins| Over[Match over]
-  Over -->|Rematch| Intro
-  Over -->|Esc| Select
+  RoundEnd -->|Match over, Versus| Over[Rematch or select]
+  RoundEnd -->|Arcade, you won| Next{Boss beaten?}
+  Next -->|No| VS
+  Next -->|Yes| Ending
+  RoundEnd -->|Arcade, you lost| Continue
+  Continue -->|Yes| Intro
+  Continue -->|No| Title
 ```
 
 ```mermaid
 flowchart TD
   Loop[60 Hz fixed step] --> Input[Read keyboard, gamepad and touch]
-  Input --> Hist[Record direction history and buffer buttons]
+  Input --> Hist[Record direction history, buffer buttons, detect dashes]
   Hist --> Freeze{Super flash, slow motion or hitstop?}
   Freeze -->|Yes| Skip[Skip simulation for this frame]
-  Freeze -->|No| Update[Update fighters, AI and projectiles]
+  Freeze -->|No| Update[Update fighters, CPU and projectiles]
   Update --> Hits[Hitboxes at hand and foot joints vs body hurtboxes]
   Hits --> Push[Push fighters apart and update facing]
   Push --> Render[Draw stage, fighters, effects and HUD]
+  Music[Music scheduler on an interval] -.-> Audio[Web Audio graph]
 ```
 
-Fighters are skeletons with eleven pose angles (torso, head, two arms and two legs). Poses are blended every frame. A tapered "capsule" is drawn for each limb. Attack hitboxes follow the actual fist or foot joint, and hurtboxes are built from the body joints, so a crouch or a kick changes what can be hit.
+```mermaid
+flowchart LR
+  Decide[CPU decision, every few frames] --> Threat{Incoming attack or projectile?}
+  Threat -->|Yes| Def[Block high or low, jump, or counter with a super]
+  Threat -->|No| AntiAir{Opponent jumping in?}
+  AntiAir -->|Yes| DP[Uppercut or launcher]
+  AntiAir -->|No| Range{Distance}
+  Range -->|Far| Zone[Projectile, dash in, walk in]
+  Range -->|Mid| Poke[Kick, rush, jump-in]
+  Range -->|Close| Combo[Chain, cancel into special, end with a super]
+  Block[After blocking an unsafe move] --> Punish[Punish]
+  Wake[Getting up] --> Reversal[Reversal uppercut or block]
+```
+
+Fighters are skeletons with eleven pose angles (torso, head, two arms and two legs). Poses are blended every frame. A tapered "capsule" is drawn for each limb. Attack hitboxes follow the actual fist or foot joint, and hurtboxes are built from the body joints, so a crouch or a kick changes what can be hit. Each CPU difficulty level sets the CPU's reaction time, how often it blocks, how aggressive it is and how often it techs throws. The boss uses a fourth level, harder than Hard.
 
 ## License
 
