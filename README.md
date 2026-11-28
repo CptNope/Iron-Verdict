@@ -10,6 +10,7 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 - **Arcade mode.** Four CPU fights that get harder, then The Magistrate, a boss with armor. Includes VS screens, a score, continues and an ending
 - **Survival mode.** One round per fight, your health carries over with a partial heal, the CPU gets harder, and the boss shows up every fifth fight
 - **Trials mode.** Five combo challenges for each fighter (40 in all), with an on-screen step checklist and saved progress. A test script has completed every one
+- **Online versus.** Host a room, share the four-letter code, and fight a friend on another machine. It uses delay-based lockstep netcode over a direct browser-to-browser connection (PeerJS)
 - **Versus CPU** (Easy / Normal / Hard), **2 players** on one keyboard and **Training** mode (input display, combo damage, and a dummy that can stand, block or fight)
 - **Fighting-game systems:**
   - Motion inputs and a move buffer
@@ -140,6 +141,43 @@ flowchart LR
 ```
 
 Fighters are skeletons with eleven pose angles (torso, head, two arms and two legs). Poses are blended every frame. A tapered "capsule" is drawn for each limb. Attack hitboxes follow the actual fist or foot joint, and hurtboxes are built from the body joints, so a crouch or a kick changes what can be hit. Each CPU difficulty level sets the CPU's reaction time, how often it blocks, how aggressive it is and how often it techs throws. The boss uses a fourth level, harder than Hard.
+
+## Online play
+
+1. On the title menu choose **Online**, then **Host a room**. You get a four-letter room code.
+2. Your opponent opens the same site, chooses **Online**, types the code and picks **Join**.
+3. You each pick a fighter on your own screen. The host is P1 and the guest is P2, and you both use the P1 keys (or gamepad 1, or touch).
+4. After a match, either player can press F / Enter for a rematch. Esc goes back to fighter select, and Esc again leaves the room.
+
+How it works:
+
+- **Lockstep.** The fight is deterministic, so the only randomness is in visual effects and the CPU. Each browser runs its own copy of the match, and only button states are sent: 18 bits per frame.
+- **Input delay.** Inputs are scheduled a few frames ahead. The host picks the delay from the measured ping, from 2 to 8 frames. If the opponent's input for a frame hasn't arrived, the game waits for it instead of guessing.
+- **Desync check.** Every 2 seconds both sides compare a checksum of the match state. If they ever differ, the match is stopped instead of continuing out of sync.
+- **Connection.** The browsers connect directly with WebRTC. The public PeerJS server is used only to introduce them. Some strict corporate or mobile networks block direct connections.
+- **Where it works.** Online play needs the GitHub Pages version. The claude.ai preview sandbox blocks WebRTC.
+
+A test harness runs two clients linked through a `BroadcastChannel` transport (open the page with `#localnet` in two tabs of the same browser). It played full matches with 60–100 ms of random lag on every message, through finishers, rematches and back to fighter select, and the two sides stayed identical frame for frame.
+
+```mermaid
+sequenceDiagram
+  participant H as Host browser
+  participant S as PeerJS server
+  participant G as Guest browser
+  H->>S: register room ironverdict-ABCD
+  G->>S: connect to ironverdict-ABCD
+  S-->>H: introduce peers
+  H-->>G: direct WebRTC data channel
+  G->>H: fighter pick
+  H->>G: start (fighters, colors, input delay)
+  loop every frame
+    H->>G: my buttons for frame N + delay
+    G->>H: my buttons for frame N + delay
+    Note over H,G: both simulate frame N once both inputs are in
+  end
+  H->>G: checksum every 120 frames
+  G->>H: checksum every 120 frames
+```
 
 ## Install it
 

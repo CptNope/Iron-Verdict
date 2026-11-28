@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 — 2026-11-28
+
+### Added
+- **Online versus**: a room-code lobby, a fighter select for both players, and delay-based lockstep netcode over WebRTC (PeerJS 1.5.5, loaded only when you go online)
+- Input delay set from the measured ping (2–8 frames). The game waits for late inputs and shows "Waiting for opponent"
+- Ping and delay readout during online matches
+- A checksum every 2 seconds that stops the match if the two games ever drift apart
+- Rematch from either player, back to fighter select, leaving the room, and disconnect and timeout handling
+- `#localnet` mode, which links two tabs of the same browser over BroadcastChannel for testing
+
 ## 0.4.0 — 2026-11-28
 
 ### Added
