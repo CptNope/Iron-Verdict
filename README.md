@@ -6,7 +6,7 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 
 ## Features
 
-- **Eight original fighters plus a boss.** Each has different stats, a projectile, an uppercut-type move, a rush, a unique Overdrive super and a themed finisher
+- **Ten original fighters plus a boss.** Each has different stats, a projectile, an uppercut-type move, a rush, a unique Overdrive super and a themed finisher
 - **Arcade mode.** Four CPU fights that get harder, then The Magistrate, a boss with armor. Includes VS screens, a score, continues and an ending
 - **Survival mode.** One round per fight, your health carries over with a partial heal, the CPU gets harder, and the boss shows up every fifth fight
 - **Trials mode.** Five combo challenges for each fighter (40 in all), with an on-screen step checklist and saved progress. A test script has completed every one
@@ -36,7 +36,7 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 - **Move lists** for each fighter: press H on the select screen, or pause during a fight
 - **Demo mode.** Leave the title screen alone for 15 seconds to watch two CPUs fight
 - **Verdict finishers.** Win the deciding round and the loser stands dazed. Press back, forward + Heavy to shatter them
-- **Nine stages**, procedural music for each stage, synthesized effects and a speech-synthesis announcer
+- **Eleven stages**, procedural music for each stage, synthesized effects and a speech-synthesis announcer
 - **Controls:** keyboard, gamepad and on-screen touch
 
 ## Controls
@@ -84,6 +84,8 @@ Directions assume you are facing right.
 | Zeph | Air mobility, double jump | Gale Cutter | Tailwind (passes through) | Tempest: a traveling multi-hit tornado | Cyclone |
 | Sable | Long reach, chains | Grapple Line (pulls her to you) | Grave Slide (hits low) | Grave Chains: chains burst from the floor and travel across it | Chain bind |
 | Juno | Robot zoner, hovers | Plasma Orb / Sky Orb | Rocket Fist (long range) | Satellite Strike: an orbital laser that tracks the opponent | Orbital beam |
+| Orin | Counter fighter | Tide Wave | Undertow (counter stance: get hit during it and Orin strikes back; throws beat it) | Tsunami: a full-height wave that rolls across the stage | Waterspout |
+| Vex | Trap engineer | Proximity Mine (sits on the floor, arms after a moment, crouch-block it) | Volt Knee | Hexfield: an instant cage of electricity around the opponent | Minefield |
 | The Magistrate | Arcade boss | Gavel Throw | Adjourn (armored) | Final Judgment | Giant gavel |
 
 ## How it works
@@ -207,27 +209,31 @@ sequenceDiagram
 
 Nobody had played the game before this pass, so the testing is automated. Each fighter's win rate below comes from the CPU playing both sides, which measures how well the CPU uses each fighter's moves. It isn't a substitute for skilled human players.
 
-**Balance (0.8.0).** 4,320 CPU vs CPU matches on Hard, with every fighter facing every other fighter 60 times from each side:
+**Balance (0.9.0).** 6,600 CPU vs CPU matches on Hard, with every fighter facing every other fighter 60 times from each side:
 
-| Fighter | Win rate before tuning | After tuning |
-|---|---|---|
-| Zeph | 59.4% | 55.9% |
-| Rhea Ember | 52.0% | 55.2% |
-| Gravel | 49.4% | 52.4% |
-| Sable | 76.1% | 51.1% |
-| Nyx | 46.7% | 49.6% |
-| Juno | 31.2% | 47.9% |
-| Kai Volt | 48.4% | 47.3% |
-| The Magistrate (playable) | 22.8% | 46.0% |
-| Brandt | 63.9% | 44.5% |
+| Fighter | Win rate |
+|---|---|
+| Orin | 55.2% |
+| Zeph | 52.8% |
+| Vex | 51.8% |
+| Juno | 51.0% |
+| Brandt | 50.2% |
+| Nyx | 49.2% |
+| Kai Volt | 48.3% |
+| Rhea Ember | 48.3% |
+| Sable | 47.8% |
+| The Magistrate (playable) | 47.8% |
+| Gravel | 47.5% |
 
-From one run to the next, a fighter's win rate moves by roughly ±4%. On Normal the picture changes: the slow, high-health fighters do much better, because the easier CPU rarely punishes mistakes.
+Orin and Vex debuted at 78% and 80%. The fixes were weaker Riptide and Static Field moves, shorter-lived mines that no longer knock down, and lower health and damage. The CPU also learned to step over mines and to throw Orin out of his counter stance.
 
-**Fuzz test.** 324 matches (about 2 million frames) of random button presses for both players, across every pairing, with alternate colors and random supers. Every frame it checks for errors, invalid numbers, fighters outside the stage, health out of range, fighters stuck in one state for 10 seconds or more, and screens that never advance. None were found.
+On Normal the picture changes: the slow, high-health fighters do much better, because the easier CPU rarely punishes mistakes. From one run to the next, a fighter's win rate moves by roughly ±4%.
+
+**Fuzz test.** 544 matches (about 3.4 million frames) over 0.8.0 and 0.9.0 of random button presses for both players, across every pairing, with alternate colors and random supers. Every frame it checks for errors, invalid numbers, fighters outside the stage, health out of range, fighters stuck in one state for 10 seconds or more, and screens that never advance. None were found.
 
 **Performance.** In a real 60 fps match the slowest frame was 16.8 ms, and none went over 50 ms. Game logic takes about 0.02 ms per frame and drawing about 2–3 ms.
 
-**Trials.** A script plays through all 40 trials after every balance change, to confirm each is still possible.
+**Trials.** A script plays through all 50 trials after every balance change, to confirm each is still possible.
 
 ## Install it
 

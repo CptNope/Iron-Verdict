@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.9.0 — 2026-11-29
+
+### Added
+- **Orin**, a tide monk. Undertow is a counter stance: get hit during it and he strikes back with a launching blow (projectiles are absorbed for meter, and throws beat it). He also has Tide Wave, a forward-surging Riptide, the Tsunami super and a waterspout finisher
+- **Vex**, a hex engineer. Her Proximity Mine sits on the floor, arms after a moment and must be crouch-blocked. She also has Static Field, Volt Knee, the Hexfield super and a minefield finisher
+- Two stages: Coral Pier (with a Stage Verdict) and Night Market
+- Trials, endings, win quotes and alternate colors for both fighters
+- Character select is now a 6 × 2 grid and stage select is 6 wide
+
+### Changed
+- The CPU steps over or backs away from armed mines, and throws, or waits out, counter stances
+- Replays now store fighter ids, so adding fighters never changes which fighter an old replay loads
+- Achievements that said "all eight fighters" or "all 40 trials" now cover the whole roster
+
+### Balance
+- 6,600 Hard CPU vs CPU matches: every fighter now wins between 47.5% and 55.2%
+- Juno: health 1100 → 1140, damage ×1.08 → ×1.10
+
+### Verified
+- Fuzz test: 1.4 million frames with no errors or stuck states
+- All 50 trials completable
+
 ## 0.8.0 — 2026-11-29
 
 A quality pass: balance from simulation, crash hunting, performance and phone fixes.

@@ -1,5 +1,5 @@
 // Iron Verdict service worker: offline play on GitHub Pages.
-const CACHE = 'iron-verdict-v0.8.0';
+const CACHE = 'iron-verdict-v0.9.0';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
