@@ -11,6 +11,9 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 - **Survival mode.** One round per fight, your health carries over with a partial heal, the CPU gets harder, and the boss shows up every fifth fight
 - **Trials mode.** Five combo challenges for each fighter (40 in all), with an on-screen step checklist and saved progress. A test script has completed every one
 - **Online versus.** Host a room, share the four-letter code, and fight a friend on another machine. It uses delay-based lockstep netcode over a direct browser-to-browser connection (PeerJS)
+- **Replays.** Your last five versus matches (CPU, 2 player or online) are saved in your browser. Watch them at 1×, 2× or 4×, or share one as a text code that a friend pastes into the Replays screen
+- **Unlockable Magistrate.** Clear Arcade once and the boss becomes playable (toned down from his boss stats). The select screen also has a **Random** slot
+- **Stage select** for Versus CPU, 2 player, Training and online (the host picks the stage)
 - **Versus CPU** (Easy / Normal / Hard), **2 players** on one keyboard and **Training** mode (input display, combo damage, and a dummy that can stand, block or fight)
 - **Fighting-game systems:**
   - Motion inputs and a move buffer
@@ -88,6 +91,10 @@ flowchart LR
   Select -->|Arcade| VS[VS screen]
   Select -->|Survival| Intro
   Select -->|Trials| Trials[Trials: dummy + checklist]
+  Select -->|Versus / 2P / Training| Stage[Stage select]
+  Stage --> Intro
+  Title --> Replays[Replays: list or paste a code]
+  Replays --> Intro
   Title -->|15 s idle| Demo[CPU vs CPU demo]
   Demo -->|Any button| Title
   VS --> Intro
@@ -141,6 +148,15 @@ flowchart LR
 ```
 
 Fighters are skeletons with eleven pose angles (torso, head, two arms and two legs). Poses are blended every frame. A tapered "capsule" is drawn for each limb. Attack hitboxes follow the actual fist or foot joint, and hurtboxes are built from the body joints, so a crouch or a kick changes what can be hit. Each CPU difficulty level sets the CPU's reaction time, how often it blocks, how aggressive it is and how often it techs throws. The boss uses a fourth level, harder than Hard.
+
+## Replays
+
+A fight plays out exactly the same way for the same button presses, so a replay is just the button state of both players for every frame, plus the starting conditions. That's the fighters, colors, stage, CPU level and a random seed. The CPU uses its own seeded random generator for its decisions, so CPU matches replay exactly too. Visual effects still use ordinary randomness, since they never change the outcome.
+
+- Button states are stored run-length encoded. A full three-round match comes to about 10–20 KB.
+- A replay code is `IV1:` followed by base64 JSON. Codes are checked when loaded, and anything malformed is rejected.
+- At the end of a replay, the game compares a checksum of the final state with the one saved from the original match, and tells you whether they match.
+- Test results: CPU and 2-player matches recorded with random button mashing, then played back, ended with identical health, round wins and checksums.
 
 ## Online play
 

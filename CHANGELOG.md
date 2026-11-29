@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0 — 2026-11-29
+
+### Added
+- **Replays**: the last five versus matches (CPU, 2 player or online) are saved automatically. Watch them at 1×, 2× or 4×, pause them, and share them as `IV1:` codes. Each replay checks its final state against the original match
+- **The Magistrate is playable** after you clear Arcade, with lower health and damage than his boss version, plus an alternate color
+- A **Random** slot on character select
+- **Stage select** for Versus CPU, 2 player, Training and online (the host chooses)
+- An ending for The Magistrate
+
+### Changed
+- The CPU's decisions use a seeded random generator, so matches replay exactly
+- Character select is now a 5 × 2 grid
+- Rematch starts a fresh match, so each rematch is saved as its own replay
+
 ## 0.5.0 — 2026-11-28
 
 ### Added
