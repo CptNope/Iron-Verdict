@@ -14,6 +14,10 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 - **Replays.** Your last five versus matches (CPU, 2 player or online) are saved in your browser. Watch them at 1×, 2× or 4×, or share one as a text code that a friend pastes into the Replays screen
 - **Unlockable Magistrate.** Clear Arcade once and the boss becomes playable (toned down from his boss stats). The select screen also has a **Random** slot
 - **Stage select** for Versus CPU, 2 player, Training and online (the host picks the stage)
+- **Team Battle.** Pick three fighters and face a random CPU team. Each bout is one round, and the winner stays in with the health they have left plus a 20% heal
+- **Achievements.** 23 of them, shown as pop-up notices and on a **Records** screen, along with your best scores
+- **Gold colors.** Clear Arcade with a fighter to unlock their gold colors (lock in with SP on the select screen)
+- **Options.** Change keys for both players, plus CPU difficulty, music, sound, announcer, screen shake, reduced flashes and an input display for every mode. Settings are saved in your browser
 - **Versus CPU** (Easy / Normal / Hard), **2 players** on one keyboard and **Training** mode (input display, combo damage, and a dummy that can stand, block or fight)
 - **Fighting-game systems:**
   - Motion inputs and a move buffer
@@ -48,7 +52,7 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 | Dash / backdash | Tap forward or back twice | Same |
 | Alt color (select screen) | Lock in with `G` | Lock in with `.` |
 
-Other keys: `Esc` pauses, `Q` quits from pause, `M` mutes all audio and `T` switches the training dummy. Gamepad: X punches, A kicks, Y/B heavy, LB special. The title menu has separate Music and Sound toggles.
+Other keys: `Esc` pauses, `Q` quits from pause, `M` mutes all audio and `T` switches the training dummy. All fighting keys can be changed in **Options**. Gamepad: X punches, A kicks, Y/B heavy, LB special. The title menu has separate Music and Sound toggles.
 
 ## Move list
 
@@ -91,6 +95,9 @@ flowchart LR
   Select -->|Arcade| VS[VS screen]
   Select -->|Survival| Intro
   Select -->|Trials| Trials[Trials: dummy + checklist]
+  Select -->|Team Battle| Bout[Bout: winner stays in]
+  Bout -->|both teams still have fighters| Bout
+  Bout -->|one team is out| Over
   Select -->|Versus / 2P / Training| Stage[Stage select]
   Stage --> Intro
   Title --> Replays[Replays: list or paste a code]
@@ -154,6 +161,7 @@ Fighters are skeletons with eleven pose angles (torso, head, two arms and two le
 A fight plays out exactly the same way for the same button presses, so a replay is just the button state of both players for every frame, plus the starting conditions. That's the fighters, colors, stage, CPU level and a random seed. The CPU uses its own seeded random generator for its decisions, so CPU matches replay exactly too. Visual effects still use ordinary randomness, since they never change the outcome.
 
 - Button states are stored run-length encoded. A full three-round match comes to about 10–20 KB.
+- Each replay records the rules version it was made with. If a later update changes how fights play, older replays are labelled as possibly out of date instead of silently drifting.
 - A replay code is `IV1:` followed by base64 JSON. Codes are checked when loaded, and anything malformed is rejected.
 - At the end of a replay, the game compares a checksum of the final state with the one saved from the original match, and tells you whether they match.
 - Test results: CPU and 2-player matches recorded with random button mashing, then played back, ended with identical health, round wins and checksums.

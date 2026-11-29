@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0 — 2026-11-29
+
+### Added
+- **Team Battle**: three fighters against a random CPU team. The winner of each bout stays in with the health they have left plus a 20% heal
+- **23 achievements**, with pop-up notices and a **Records** screen that also lists best scores and trial progress
+- **Gold colors** for a fighter after you clear Arcade with them (lock in with SP)
+- **Options** screen: change keys for both players, plus CPU difficulty, music, sound, announcer, screen shake, reduced flashes and an input display that works in every mode. Settings are saved in the browser
+- Replays record the rules version they were made with, so later balance changes flag old replays instead of drifting silently
+
+### Changed
+- The title menu moved CPU difficulty, music and sound into Options
+
 ## 0.6.0 — 2026-11-29
 
 ### Added
