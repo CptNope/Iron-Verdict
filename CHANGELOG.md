@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.0 — 2026-11-29
+
+### Added
+- **Story mode.** All 11 fighters, the Magistrate included, get a story: a prologue, two rivals and a final opponent, each with a dialogue scene. Scenes use typewriter text, and whoever isn't speaking is dimmed. Losing offers a retry, and the ending screen shows how many retries you used
+- **How to Play.** Nine interactive lessons, each with a goal checklist that ticks off as you do it. Lesson text uses your current key bindings, and finishing returns you to the title
+- Three achievements (26 in all): First Lesson, Storyteller, Lore Keeper
+- The title menu now has 13 entries, with How to Play at the top
+
+### Changed
+- Throws can't be teched by the tutorial dummy
+- The records screen is more compact so all 26 achievements fit
+
+### Verified
+- All 11 stories played through by script, including a loss and retry
+- The tutorial completed with real key presses, 8 runs out of 8
+- Fuzz test: 300 more matches, no errors
+
 ## 0.9.0 — 2026-11-29
 
 ### Added

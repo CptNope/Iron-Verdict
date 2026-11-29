@@ -6,6 +6,8 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 
 ## Features
 
+- **Story mode.** Every fighter, the Magistrate included, has a prologue, two rival fights and a final showdown, with dialogue scenes before each fight and their own ending. Lose a fight and you can retry it
+- **How to Play.** A nine-lesson interactive tutorial (move, attack, block, combo, specials, uppercut, throw, dash, Overdrive). Each lesson checks what you actually do and shows your own key bindings
 - **Ten original fighters plus a boss.** Each has different stats, a projectile, an uppercut-type move, a rush, a unique Overdrive super and a themed finisher
 - **Arcade mode.** Four CPU fights that get harder, then The Magistrate, a boss with armor. Includes VS screens, a score, continues and an ending
 - **Survival mode.** One round per fight, your health carries over with a partial heal, the CPU gets harder, and the boss shows up every fifth fight
@@ -95,6 +97,11 @@ flowchart LR
   Title --> Select[Character select]
   Select -->|Versus / 2P / Training| Intro[Round intro]
   Select -->|Arcade| VS[VS screen]
+  Select -->|Story| Scene[Dialogue scene]
+  Scene --> Intro
+  Title -->|How to Play| Lesson[Lesson: goals checklist]
+  Lesson -->|all goals met| Lesson
+  Lesson -->|lesson 9 done| Title
   Select -->|Survival| Intro
   Select -->|Trials| Trials[Trials: dummy + checklist]
   Select -->|Team Battle| Bout[Bout: winner stays in]
@@ -123,6 +130,11 @@ flowchart LR
   Next -->|No| VS
   Next -->|Yes| Ending
   RoundEnd -->|Arcade, you lost| Continue
+  RoundEnd -->|Story, you won| Scene2{Last fight?}
+  Scene2 -->|No| Scene
+  Scene2 -->|Yes| Ending
+  RoundEnd -->|Story, you lost| Retry[Try again?]
+  Retry -->|Yes| Intro
   RoundEnd -->|Survival, you won| Intro
   RoundEnd -->|Survival, you lost| Over
   Continue -->|Yes| Intro
@@ -234,6 +246,12 @@ On Normal the picture changes: the slow, high-health fighters do much better, be
 **Performance.** In a real 60 fps match the slowest frame was 16.8 ms, and none went over 50 ms. Game logic takes about 0.02 ms per frame and drawing about 2–3 ms.
 
 **Trials.** A script plays through all 50 trials after every balance change, to confirm each is still possible.
+
+**Story mode (1.0.0).** A script plays all 11 stories from prologue to ending, including losing a fight and retrying it, and checks that progress and both story achievements are saved.
+
+**How to Play (1.0.0).** A script finishes all nine lessons using real key presses at human speed, eight runs out of eight. Making it reliable turned up three tutorial problems, all fixed: the block lesson's dummy chose its attacks at random (it now alternates high and low), the dummy could break throws, and the combo lesson told you to press "quickly", which drops inputs. It now tells you to press each button as the last one hits.
+
+**Fuzz test (1.0.0).** A further 300 matches (900,000 frames), clean.
 
 ## Install it
 
