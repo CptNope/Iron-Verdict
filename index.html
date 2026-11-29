@@ -46,11 +46,24 @@ header p{margin:0;font-weight:500;max-width:60ch}
 .bar button:focus-visible,.pad button:focus-visible{outline:3px solid #f4b733;outline-offset:2px}
 .pad{display:none;justify-content:space-between;gap:12px;margin-top:12px;user-select:none;-webkit-user-select:none;touch-action:none}
 .pad .dp{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:4px}
-.pad .ab{display:grid;grid-template-columns:repeat(4,58px);gap:8px;align-content:end}
+.pad .ab{display:grid;grid-template-columns:repeat(2,58px);gap:8px;align-content:end}
 .pad button{border:0;border-radius:12px;background:#2c2930;color:#f6e2b0;font:700 18px 'Chakra Petch',sans-serif;touch-action:none}
 .pad .ab button{height:58px;border-radius:50%;background:var(--red);color:#fff}
 .pad .ab button[data-k=k]{background:#1f7a8c}.pad .ab button.sp{background:#f6e2b0;color:#18161c}.pad .ab button[data-k=h]{background:#f4b733;color:#18161c}
-@media (pointer:coarse){.pad{display:flex}}
+@media (pointer:coarse){.pad{display:flex}.rot{display:block}}
+.rot{display:none;margin:10px 0 0;color:#f6e2b0;font-size:15px}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){
+  html,body{height:100%;overflow:hidden;background:#000}
+  header,.cols,footer,.bar,.rot{display:none!important}
+  .wrap{padding:0;max-width:none;height:100%}
+  .cab{border-radius:0;padding:0;box-shadow:none;height:100%;display:grid;place-items:center;background:#000}
+  .screen{height:min(100dvh,56.25vw);width:auto;border-radius:0}
+  .pad{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 14px;pointer-events:none;align-items:flex-end;z-index:5}
+  .pad>*{pointer-events:auto}
+  .pad .dp{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px)}
+  .pad .ab{grid-template-columns:repeat(2,56px)}
+  .pad button{opacity:.78}.pad .ab button{height:56px}
+}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
 .card{background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:16px 18px}
 .card h2{font:400 22px/1.1 'Bungee',Impact,sans-serif;margin:0 0 10px}
@@ -104,6 +117,7 @@ footer{margin-top:22px;font-size:14px}
     <span>Keyboard or gamepad · <kbd>Esc</kbd> pause · <kbd>M</kbd> mute all audio</span>
     <button id="fs" type="button">Full screen</button>
   </div>
+  <p class="rot">Turn your phone sideways to play full screen.</p>
 </div>
 
 <div class="cols">
@@ -201,11 +215,11 @@ function mstep(s,st,t,dt){
 }
 
 /* ---------- input ---------- */
-const keys={},pressedQ=new Set(),touch={};
+const keys={},pressedQ=new Set(),touch={},touchQ=new Set();
 addEventListener('keydown',e=>{if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Slash'].includes(e.code))e.preventDefault();if(!keys[e.code])pressedQ.add(e.code);keys[e.code]=true;audio()});
 addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
-document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();touch[k]=true;audio()},off=e=>{e.preventDefault();touch[k]=false};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
+document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();touch[k]=true;touchQ.add(k);audio()},off=e=>{e.preventDefault();touch[k]=false};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
 cv.addEventListener('pointerdown',()=>{audio();cv.focus()});
 document.getElementById('fs').addEventListener('click',()=>{const s=document.getElementById('screen');try{(s.requestFullscreen||s.webkitRequestFullscreen).call(s)}catch(e){}});
 const BTN=['l','r','u','d','p','k','h','s','st'];
@@ -219,11 +233,11 @@ function readPads(){
     const pd=pads[i],m=MAP[i],g=gps[i],gp=gprev[i],gb=n=>!!(g&&g.buttons[n]&&g.buttons[n].pressed),ax=g?g.axes[0]||0:0,ay=g?g.axes[1]||0:0;
     const gs={l:gb(14)||ax<-.5,r:gb(15)||ax>.5,u:gb(12)||ay<-.6,d:gb(13)||ay>.5,p:gb(2),k:gb(0),h:gb(3)||gb(1)||gb(5),s:gb(4),st:gb(9)};
     if(i===0)for(const k of BTN)gs[k]=gs[k]||!!touch[k];
-    for(const k of BTN){pd.e[k]=m[k].some(c=>pressedQ.has(c))||(gs[k]&&!gp[k]);pd[k]=m[k].some(c=>keys[c])||gs[k]||pd.e[k];gp[k]=gs[k]}
+    for(const k of BTN){const tq=i===0&&touchQ.has(k);pd.e[k]=m[k].some(c=>pressedQ.has(c))||tq||(gs[k]&&!gp[k]&&!(i===0&&touch[k]&&!tq&&gp[k]));pd[k]=m[k].some(c=>keys[c])||gs[k]||pd.e[k];gp[k]=gs[k]}
   }
   G.anyKey=pressedQ.size>0||[0,1].some(i=>BTN.some(k=>pads[i].e[k]));
   G.kEsc=pressedQ.has('Escape');G.kM=pressedQ.has('KeyM');G.kT=pressedQ.has('KeyT');G.kQ=pressedQ.has('KeyQ');
-  G.lastCodes=[...pressedQ];pressedQ.clear();
+  G.lastCodes=[...pressedQ];pressedQ.clear();touchQ.clear();
 }
 const OPT=(()=>{try{return JSON.parse(localStorage.getItem('ironverdict.opt'))||{}}catch(e){return{}}})();
 const DEF_MAP=JSON.parse(JSON.stringify(MAP));
@@ -238,10 +252,10 @@ const CHARS=[
  {id:'rhea',name:'RHEA EMBER',title:'Fire dancer',col:'#ff5a36',col2:'#3b1d2e',skin:'#c98a5e',arm:'#c98a5e',acc:'#ffd23f',hair:'#6b140a',boot:'#24101a',hp:940,spd:4.9,dmg:.92,scale:.95,jump:-18,proj:'disc',projSpd:11,projDmg:80,projR:22,rush:'kick',sup:'spin',home:1,tail:1,sp:{proj:'FLAME DISC',dp:'PHOENIX RISE',rush:'BLAZE RUSH',sup:'INFERNO WALTZ'}},
  {id:'gravel',name:'GRAVEL',title:'Quarry titan',col:'#6fbf3f',col2:'#4a3a2a',skin:'#9a7456',arm:'#9a7456',acc:'#e8dcc0',hair:'#3a2a1c',boot:'#1e1a14',hp:1150,spd:3.3,dmg:1.18,scale:1.14,jump:-16.5,proj:'rock',projSpd:6.5,projDmg:115,projR:30,rush:'shoulder',sup:'quake',home:2,pads:1,hairH:.55,sp:{proj:'BOULDER TOSS',dp:'QUARRY SPIKE',rush:'SHOULDER CHARGE',sup:'MOUNTAIN BREAKER'}},
  {id:'nyx',name:'NYX',title:'Night blade',col:'#9b5cf0',col2:'#1d1733',skin:'#e7d3c3',arm:'#2a2245',acc:'#4ff0d0',hair:'#1d1733',boot:'#0e0b1a',hp:950,spd:4.6,dmg:.96,scale:.98,jump:-18.5,proj:'star',projSpd:12.5,projDmg:70,projR:20,rush:'teleport',sup:'beam',home:3,scarf:1,hood:1,sp:{proj:'NIGHT STAR',dp:'MOON REAPER',rush:'SHADOW STEP',sup:'ECLIPSE RAY'}},
- {id:'brandt',name:'BRANDT',title:'Iron marshal',col:'#8fa4bb',col2:'#25313f',skin:'#e0b48e',arm:'#e0b48e',acc:'#8fe3ff',hair:'#d9d9d9',boot:'#141b26',hp:1100,spd:3.5,dmg:1.1,scale:1.1,jump:-16.5,proj:'wave',projSpd:7.5,projDmg:85,projR:22,rush:'grab',dpKind:'lariat',sup:'grab',home:4,flat:1,glove:13,hairH:.35,sp:{proj:'FROST WAVE',dp:'IRON LARIAT',rush:'AVALANCHE DROP',sup:'GLACIER PILEDRIVER'}},
- {id:'zeph',name:'ZEPH',title:'Gale runner',col:'#2bb39a',col2:'#173d4a',skin:'#d9a77c',arm:'#d9a77c',acc:'#ff4f8b',hair:'#f3f0e6',boot:'#0f1d24',hp:930,spd:4.8,dmg:.94,scale:.96,jump:-17.5,dj:1,proj:'gale',projSpd:10,projDmg:75,projR:24,rush:'pass',sup:'tornado',home:5,scarf:1,spikes:1,hairH:.5,sp:{proj:'GALE CUTTER',dp:'CYCLONE',rush:'TAILWIND',sup:'TEMPEST'}},
- {id:'sable',name:'SABLE',title:'Chain warden',col:'#c0283c',col2:'#1a1418',skin:'#efd2bf',arm:'#2a2026',acc:'#cfd6dd',hair:'#101014',boot:'#0d0a0c',hp:980,spd:4.4,dmg:1,scale:1,jump:-17.5,proj:'hook',projSpd:17,projDmg:60,projR:18,rush:'slide',dpKind:'whirl',sup:'chains',home:7,tail:1,mask:1,reachHP:70,sp:{proj:'GRAPPLE LINE',dp:'CHAIN WHIRL',rush:'GRAVE SLIDE',sup:'GRAVE CHAINS'}},
- {id:'juno',name:'JUNO',title:'Orbital unit',col:'#eceae4',col2:'#3a3f48',skin:'#eceae4',arm:'#eceae4',acc:'#ff8a1f',hair:'#3a3f48',boot:'#20242a',hp:1050,spd:3.4,dmg:1.05,scale:1.08,jump:-16,hover:1,proj:'plasma',projSpd:8,projDmg:85,projR:24,projUp:1,rush:'rocket',sup:'orbital',home:8,robot:1,glove:12,sp:{proj:'PLASMA ORB',projUp:'SKY ORB',dp:'THRUSTER',rush:'ROCKET FIST',sup:'SATELLITE STRIKE'}}
+ {id:'brandt',name:'BRANDT',title:'Iron marshal',col:'#8fa4bb',col2:'#25313f',skin:'#e0b48e',arm:'#e0b48e',acc:'#8fe3ff',hair:'#d9d9d9',boot:'#141b26',hp:1080,spd:3.5,dmg:1.05,scale:1.1,jump:-16.5,proj:'wave',projSpd:7.5,projDmg:85,projR:22,rush:'grab',dpKind:'lariat',sup:'grab',home:4,flat:1,glove:13,hairH:.35,sp:{proj:'FROST WAVE',dp:'IRON LARIAT',rush:'AVALANCHE DROP',sup:'GLACIER PILEDRIVER'}},
+ {id:'zeph',name:'ZEPH',title:'Gale runner',col:'#2bb39a',col2:'#173d4a',skin:'#d9a77c',arm:'#d9a77c',acc:'#ff4f8b',hair:'#f3f0e6',boot:'#0f1d24',hp:910,spd:4.7,dmg:.92,scale:.96,jump:-17.5,dj:1,proj:'gale',projSpd:10,projDmg:68,projR:24,rush:'pass',sup:'tornado',home:5,scarf:1,spikes:1,hairH:.5,sp:{proj:'GALE CUTTER',dp:'CYCLONE',rush:'TAILWIND',sup:'TEMPEST'}},
+ {id:'sable',name:'SABLE',title:'Chain warden',col:'#c0283c',col2:'#1a1418',skin:'#efd2bf',arm:'#2a2026',acc:'#cfd6dd',hair:'#101014',boot:'#0d0a0c',hp:930,spd:4.3,dmg:.97,scale:1,jump:-17.5,proj:'hook',projSpd:17,projDmg:55,projR:18,rush:'slide',dpKind:'whirl',sup:'chains',home:7,tail:1,mask:1,reachHP:56,sp:{proj:'GRAPPLE LINE',dp:'CHAIN WHIRL',rush:'GRAVE SLIDE',sup:'GRAVE CHAINS'}},
+ {id:'juno',name:'JUNO',title:'Orbital unit',col:'#eceae4',col2:'#3a3f48',skin:'#eceae4',arm:'#eceae4',acc:'#ff8a1f',hair:'#3a3f48',boot:'#20242a',hp:1100,spd:3.8,dmg:1.08,scale:1.08,jump:-16,hover:1,proj:'plasma',projSpd:8.5,projDmg:95,projR:24,projUp:1,rush:'rocket',sup:'orbital',home:8,robot:1,glove:12,sp:{proj:'PLASMA ORB',projUp:'SKY ORB',dp:'THRUSTER',rush:'ROCKET FIST',sup:'SATELLITE STRIKE'}}
 ];
 const BOSS={id:'boss',name:'THE MAGISTRATE',title:'Final judge',col:'#d4a017',col2:'#221d28',skin:'#b9a48c',arm:'#221d28',acc:'#f5e6b8',hair:'#ececec',boot:'#0c0b10',hp:1500,spd:3.7,dmg:1.22,scale:1.3,jump:-16,proj:'gavel',projSpd:8,projDmg:110,projR:30,rush:'shoulder',sup:'beam',home:6,boss:1,wig:1,cape:1,glove:12,hairH:.4,sp:{proj:'GAVEL THROW',dp:'OBJECTION',rush:'ADJOURN',sup:'FINAL JUDGMENT'}};
 const EXTRA={
@@ -261,7 +275,7 @@ for(const c of[...CHARS,BOSS])pal(c);
 const GOLD={col:'#d4a017',col2:'#2a2016',acc:'#fff3c4'};
 const variant=(c,alt)=>alt===2?pal(Object.assign({},c,GOLD,{isGold:1,isAlt:0})):alt&&c.alt?pal(Object.assign({},c,c.alt,{isAlt:1})):c;
 const goldOK=c=>!!(c&&REC.gold&&REC.gold[c.id]);
-const BOSS_P=pal(Object.assign({},BOSS,{hp:1150,dmg:1.08}));
+const BOSS_P=pal(Object.assign({},BOSS,{hp:1360,dmg:1.22,spd:4.2}));
 const ROSTER=[...CHARS,BOSS_P],SLOT_BOSS=8,SLOT_RND=9,NSLOT=10;
 const bossOK=()=>!!REC.boss;
 function navSlot(c,p){if(p.e.l)c=(c+NSLOT-1)%NSLOT;if(p.e.r)c=(c+1)%NSLOT;if(p.e.u||p.e.d)c=(c+5)%NSLOT;return c}
@@ -310,12 +324,12 @@ function buildMoves(c){
    teleport:{s:16,a:6,r:16,tele:1,lim:'ff',rad:30,dmg:100,hs:24,bs:16,push:6,sp:P({t:0,fa1:150,fa2:30,ba1:150,ba2:30}),ap:P({t:-15,fl1:95,fl2:10,bl1:-10,bl2:20,fa1:20,fa2:100})},
    grab:{s:6,a:3,r:28,cgrab:1,dmg:170,sp:P({fa1:80,fa2:40,ba1:75,ba2:40,t:20}),ap:P({fa1:100,fa2:10,ba1:95,ba2:10,t:28,fl1:40,fl2:30,bl1:-40,bl2:5})},
    pass:{s:6,a:14,r:12,rushV:15,ghost:1,lim:'fh',rad:34,dmg:85,hs:20,bs:14,push:4,sp:P({t:30,fa1:-20,fa2:100,ba1:-40,ba2:90}),ap:P({t:40,fa1:95,fa2:0,ba1:-60,ba2:20,fl1:50,fl2:50,bl1:-50,bl2:20})},
-   slide:{s:6,a:16,r:16,rushV:12,lim:'ff',rad:28,dmg:90,lvl:'low',kd:1,bs:14,push:6,sp:C({t:10}),ap:C({t:-30,fl1:88,fl2:0,bl1:30,bl2:120,fa1:-20,fa2:30,ba1:-40,ba2:20})},
-   rocket:{s:12,a:12,r:22,reachGrow:34,reachMax:380,lim:'fh',rad:30,dmg:110,hs:24,bs:16,kd:1,push:8,sp:P({t:-10,fa1:-20,fa2:120}),ap:P({t:18,fa1:90,fa2:0,ba1:-30,ba2:80,fl1:35,fl2:20,bl1:-35,bl2:5})}
+   slide:{s:7,a:14,r:24,rushV:11,lim:'ff',rad:28,dmg:85,lvl:'low',kd:1,bs:14,push:6,sp:C({t:10}),ap:C({t:-30,fl1:88,fl2:0,bl1:30,bl2:120,fa1:-20,fa2:30,ba1:-40,ba2:20})},
+   rocket:{s:10,a:12,r:20,reachGrow:36,reachMax:380,lim:'fh',rad:30,dmg:110,hs:24,bs:16,kd:1,push:8,sp:P({t:-10,fa1:-20,fa2:120}),ap:P({t:18,fa1:90,fa2:0,ba1:-30,ba2:80,fl1:35,fl2:20,bl1:-35,bl2:5})}
   };
   Object.assign(M.rush,R[c.rush]);
-  if(c.dpKind==='lariat')Object.assign(M.dp,{dp:0,lariat:1,s:5,a:24,r:16,hits:4,every:6,dmg:55,inv:9,launch:-9,rad:88,lim:'sho',landR:0,ap:P({t:0,fa1:90,fa2:0,ba1:-90,ba2:0,fl1:20,fl2:15,bl1:-20,bl2:10})});
-  if(c.dpKind==='whirl')Object.assign(M.dp,{dp:0,lariat:1,whirl:1,vxL:0,s:5,a:22,r:16,hits:5,every:4,dmg:42,inv:7,launch:-8,rad:88,lim:'sho',landR:0,ap:P({t:0,fa1:90,fa2:0,ba1:-90,ba2:0,fl1:20,fl2:15,bl1:-20,bl2:10})});
+  if(c.dpKind==='lariat')Object.assign(M.dp,{dp:0,lariat:1,s:5,a:24,r:20,hits:4,every:6,dmg:46,inv:6,launch:-9,rad:88,lim:'sho',landR:0,ap:P({t:0,fa1:90,fa2:0,ba1:-90,ba2:0,fl1:20,fl2:15,bl1:-20,bl2:10})});
+  if(c.dpKind==='whirl')Object.assign(M.dp,{dp:0,lariat:1,whirl:1,vxL:0,s:6,a:22,r:20,hits:4,every:5,dmg:38,inv:4,launch:-8,rad:76,lim:'sho',landR:0,ap:P({t:0,fa1:90,fa2:0,ba1:-90,ba2:0,fl1:20,fl2:15,bl1:-20,bl2:10})});
   const SB={rank:5,special:1,super:1,lvl:'mid',meter:0};
   const S={
    beam:{beam:1,launchLast:1,s:10,a:48,r:26,dmg:30,hits:10,every:4,hs:16,bs:10,push:2,lim:'fh',hstop:4,sp:PROJ_SP,ap:PROJ_AP},
@@ -329,7 +343,7 @@ function buildMoves(c){
   };
   M.sup=Object.assign({},SB,S[c.sup]);
   if(c.boss){M.hp.armor=1;M.hp.dmg=120}
-  if(c.reachHP){M.hp.reach=c.reachHP;M.hp.rad=22}
+  if(c.reachHP){M.hp.reach=c.reachHP;M.hp.rad=22;M.hp.s=10;M.hp.r=19}
   if(c.projUp)M.projUp=Object.assign({},M.proj,{up:1,ap:P({t:4,fa1:135,fa2:0,ba1:128,ba2:0,fl1:30,fl2:20,bl1:-30,bl2:5})});
   return M;
 }
@@ -1344,7 +1358,7 @@ const RPAD=[mkPad(),mkPad()];
 function encodeLog(a){const out=[];for(let i=0;i<a.length;){let j=i;while(j<a.length&&a[j]===a[i])j++;const n=j-i;out.push(n>1?a[i].toString(36)+'*'+n.toString(36):a[i].toString(36));i=j}return out.join('.')}
 function decodeLog(str){const a=[];if(typeof str!=='string'||!str)return a;for(const t of str.split('.')){const[v,n]=t.split('*');const x=parseInt(v,36)||0,k=Math.min(n?parseInt(n,36)||1:1,200000);for(let i=0;i<k;i++)a.push(x)}return a}
 function loadReplays(){try{const l=JSON.parse(localStorage.getItem('ironverdict.replays'));return Array.isArray(l)?l:[]}catch(e){return[]}}
-const RULES='r1';
+const RULES='r2';
 function saveReplay(){const r=G.rec;r.saved=1;const out={v:1,ver:RULES,a:r.a,aa:r.aa,b:r.b,ba:r.ba,l:r.l,s:r.s,st:r.st,w:G.F.findIndex(f=>f.wins>=G.need),t:Date.now(),end:checksum(),l0:encodeLog(r.l0),l1:encodeLog(r.l1)};
   let list=[out,...loadReplays()].slice(0,5);for(let k=list.length;k>0;k--){try{localStorage.setItem('ironverdict.replays',JSON.stringify(list.slice(0,k)));break}catch(e){}}}
 const replayCode=r=>'IV1:'+btoa(JSON.stringify(r));

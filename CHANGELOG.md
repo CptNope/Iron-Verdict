@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.8.0 — 2026-11-29
+
+A quality pass: balance from simulation, crash hunting, performance and phone fixes.
+
+### Changed
+- **Balance**, tuned from 4,320 Hard CPU vs CPU matches. The spread of win rates went from 22.8–76.1% to 44.5–55.9%
+  - Sable: heavy chain reach 70 → 56, heavy punch slower to start and recover, Chain Whirl has 4 hits instead of 5 with less reach and invincibility, Grave Slide easier to punish, health 980 → 930, Grapple Line damage lowered
+  - Brandt: damage ×1.10 → ×1.05, health 1100 → 1080, Iron Lariat damage 55 → 46 and invincibility 9 → 6 frames (reach kept, so his trials still work)
+  - Zeph: health 930 → 910, slightly slower, Gale Cutter damage 75 → 68
+  - Juno: health 1050 → 1100, speed 3.4 → 3.8, Plasma Orb damage 85 → 95, Rocket Fist starts faster
+  - The Magistrate (playable): health 1150 → 1360, damage ×1.08 → ×1.22, faster walk
+- Replay rules version is now `r2`, so replays recorded before this balance pass are labelled as possibly out of date
+
+### Fixed
+- Landscape phones: the game now fills the screen with the touch buttons laid over it. Before, the game and buttons were pushed off-screen
+- Portrait phones: the SP button was cut off. The action buttons are now a 2 × 2 block, with a hint to turn the phone
+- Quick taps on touch buttons could be missed. Touch presses are now queued like keyboard presses
+
+### Verified
+- Fuzz test: about 2 million frames of random inputs with no errors or stuck states
+- All 40 trials still completable after tuning
+- Steady 60 fps in real play
+
 ## 0.7.0 — 2026-11-29
 
 ### Added

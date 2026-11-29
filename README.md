@@ -203,6 +203,32 @@ sequenceDiagram
   G->>H: checksum every 120 frames
 ```
 
+## Testing and balance
+
+Nobody had played the game before this pass, so the testing is automated. Each fighter's win rate below comes from the CPU playing both sides, which measures how well the CPU uses each fighter's moves. It isn't a substitute for skilled human players.
+
+**Balance (0.8.0).** 4,320 CPU vs CPU matches on Hard, with every fighter facing every other fighter 60 times from each side:
+
+| Fighter | Win rate before tuning | After tuning |
+|---|---|---|
+| Zeph | 59.4% | 55.9% |
+| Rhea Ember | 52.0% | 55.2% |
+| Gravel | 49.4% | 52.4% |
+| Sable | 76.1% | 51.1% |
+| Nyx | 46.7% | 49.6% |
+| Juno | 31.2% | 47.9% |
+| Kai Volt | 48.4% | 47.3% |
+| The Magistrate (playable) | 22.8% | 46.0% |
+| Brandt | 63.9% | 44.5% |
+
+From one run to the next, a fighter's win rate moves by roughly ±4%. On Normal the picture changes: the slow, high-health fighters do much better, because the easier CPU rarely punishes mistakes.
+
+**Fuzz test.** 324 matches (about 2 million frames) of random button presses for both players, across every pairing, with alternate colors and random supers. Every frame it checks for errors, invalid numbers, fighters outside the stage, health out of range, fighters stuck in one state for 10 seconds or more, and screens that never advance. None were found.
+
+**Performance.** In a real 60 fps match the slowest frame was 16.8 ms, and none went over 50 ms. Game logic takes about 0.02 ms per frame and drawing about 2–3 ms.
+
+**Trials.** A script plays through all 40 trials after every balance change, to confirm each is still possible.
+
 ## Install it
 
 Open the GitHub Pages site in Chrome, Edge or Safari and use **Install app** (or **Add to Home Screen** on a phone). A service worker (`sw.js`) caches the game the first time it loads, so it runs offline after that. The page is fetched network-first, so new releases show up the next time you're online.
