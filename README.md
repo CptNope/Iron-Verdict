@@ -11,7 +11,7 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 - **Ten original fighters plus a boss.** Each has different stats, a projectile, an uppercut-type move, a rush, a unique Overdrive super and a themed finisher
 - **Arcade mode.** Four CPU fights that get harder, then The Magistrate, a boss with armor. Includes VS screens, a score, continues and an ending
 - **Survival mode.** One round per fight, your health carries over with a partial heal, the CPU gets harder, and the boss shows up every fifth fight
-- **Trials mode.** Five combo challenges for each fighter (40 in all), with an on-screen step checklist and saved progress. A test script has completed every one
+- **Trials mode.** Five combo challenges for each fighter (50 in all), with an on-screen step checklist and saved progress. A test script has completed every one
 - **Online versus.** Host a room, share the four-letter code, and fight a friend on another machine. It uses delay-based lockstep netcode over a direct browser-to-browser connection (PeerJS)
 - **Replays.** Your last five versus matches (CPU, 2 player or online) are saved in your browser. Watch them at 1×, 2× or 4×, or share one as a text code that a friend pastes into the Replays screen
 - **Unlockable Magistrate.** Clear Arcade once and the boss becomes playable (toned down from his boss stats). The select screen also has a **Random** slot
