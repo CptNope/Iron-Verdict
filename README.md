@@ -4,6 +4,8 @@ A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter a
 
 **Play:** https://cptnope.github.io/Iron-Verdict/
 
+**Discord:** chat and voice in **#iron-verdict** on the [Jeremy Anderson Tech server](https://discord.gg/eXWcYpUf4T), with a voice channel for playing together.
+
 ## Features
 
 - **Story mode.** Every fighter, the Magistrate included, has a prologue, two rival fights and a final showdown, with dialogue scenes before each fight and their own ending. Lose a fight and you can retry it
