@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.1 — 2026-11-29
+
+### Added
+- **On itch.io:** https://cptnope.itch.io/iron-verdict, free with donations welcome, playable in the browser
+- **Embed layout.** Inside an iframe (or with `?embed`), the game screen fills the frame and the touch pad floats over it. The standalone page is unchanged
+- **Links on the page:** donate on itch.io, the itch.io page, the project page on jeremyanderson.tech and the source on GitHub
+- **Search and share tags:** a page title and description, Open Graph and X card tags with the 1200×450 art, and structured data linking the itch.io page, project page and repo
+- **Press kit** in `docs/press/`: 12 screenshots, a gameplay GIF, store and website art, and the itch.io upload settings. `tools/build-itch.sh` builds the upload zip and `tools/build-itch-art.mjs` redraws the art
+
+### Fixed
+- The header paragraph was missing its closing `>`, which swallowed the closing `</header>` tag
+
+### Changed
+- Offline cache bumped to `iron-verdict-v1.0.1`
+
 ## 1.0.0 — 2026-11-29
 
 ### Added
