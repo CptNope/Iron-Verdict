@@ -2,7 +2,16 @@
 
 A one-on-one 2D fighting game for the browser, in the spirit of Street Fighter and Mortal Kombat. Everything is drawn in code with vector graphics, and all the music and sound is synthesized in code. There are no image or audio files and no build step. It's a single `index.html`.
 
-**Play:** https://cptnope.github.io/Iron-Verdict/
+**Play free:** **https://cptnope.itch.io/iron-verdict** (itch.io) or **https://cptnope.github.io/Iron-Verdict/** (GitHub Pages). More about the game: [Iron Verdict on jeremyanderson.tech](https://jeremyanderson.tech/project/iron-verdict-browser-fighting-game/).
+
+**Support it:** Iron Verdict is free and always will be. If you enjoy it, you can [donate on itch.io](https://cptnope.itch.io/iron-verdict/donate) (any amount helps), star this repo, or check out [more games and projects by Jeremy Anderson Tech](https://jeremyanderson.tech/projects/).
+
+![Iron Verdict gameplay: Kai Volt vs Nyx on Harbor at Dusk](docs/press/iron-verdict-gameplay.gif)
+
+| | |
+|---|---|
+| ![Nyx's Eclipse Ray super](docs/press/screenshots/03-nyx-eclipse-ray.png) | ![Deliver the Verdict: the finisher prompt](docs/press/screenshots/08-deliver-the-verdict.png) |
+| ![Character select with all eleven slots](docs/press/screenshots/02-character-select.png) | ![Story mode dialogue scene](docs/press/screenshots/10-story-mode.png) |
 
 **Discord:** chat and voice in **#iron-verdict** on the [Jeremy Anderson Tech server](https://discord.gg/eXWcYpUf4T), with a voice channel for playing together.
 
@@ -258,6 +267,16 @@ On Normal the picture changes: the slow, high-health fighters do much better, be
 ## Install it
 
 Open the GitHub Pages site in Chrome, Edge or Safari and use **Install app** (or **Add to Home Screen** on a phone). A service worker (`sw.js`) caches the game the first time it loads, so it runs offline after that. The page is fetched network-first, so new releases show up the next time you're online.
+
+## itch.io build and press kit
+
+`sh tools/build-itch.sh` zips the game for the itch.io HTML upload. Screenshots, the GIF, store art and the upload settings are in the [press kit](docs/press/README.md); `node tools/build-itch-art.mjs` redraws the art.
+
+## Support
+
+Iron Verdict is free. If you'd like to support it, [donate on itch.io](https://cptnope.itch.io/iron-verdict/donate). Bug reports and ideas are welcome in [Issues](https://github.com/CptNope/Iron-Verdict/issues).
+
+Made by [Jeremy Anderson Tech](https://jeremyanderson.tech/), a web agency in Worcester County, Massachusetts. Other free browser games: [Nullstorm](https://jeremyanderson.tech/project/nullstorm-browser-bullet-hell/), [Voltline](https://jeremyanderson.tech/project/voltline-neon-browser-platformer/), [Lanternfall](https://jeremyanderson.tech/project/lanternfall-browser-jrpg/) and [Chess RPG Tactics](https://jeremyanderson.tech/project/chess-rpg-tactics/).
 
 ## License
 

@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Iron Verdict</title>
+<title>Iron Verdict: Free 2D Fighting Game in Your Browser | Jeremy Anderson Tech</title>
+<meta name="description" content="Iron Verdict is a free vector-graphics 2D fighting game you play in the browser: 11 original fighters, a story for each, supers, finishers, Arcade, Survival, Team Battle and online versus.">
+<link rel="canonical" href="https://cptnope.github.io/Iron-Verdict/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jeremy Anderson Tech">
+<meta property="og:title" content="Iron Verdict: Free 2D Fighting Game in Your Browser">
+<meta property="og:description" content="11 original fighters, a story for each, unique supers and finishers, online versus. Free to play, no install.">
+<meta property="og:url" content="https://cptnope.github.io/Iron-Verdict/">
+<meta property="og:image" content="https://cptnope.github.io/Iron-Verdict/docs/press/itch/site-hero.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="450">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@JAndersonTech"><meta name="twitter:creator" content="@JAndersonTech">
+<meta name="twitter:image" content="https://cptnope.github.io/Iron-Verdict/docs/press/itch/site-hero.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Iron Verdict","url":"https://cptnope.github.io/Iron-Verdict/","image":"https://cptnope.github.io/Iron-Verdict/docs/press/itch/site-hero.png","description":"A free vector-graphics 2D fighting game for the browser with 11 original fighters, story mode, supers, finishers and online versus.","genre":["Fighting"],"gamePlatform":["Web browser"],"applicationCategory":"Game","operatingSystem":"Any","playMode":["SinglePlayer","MultiPlayer"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://cptnope.itch.io/iron-verdict","https://jeremyanderson.tech/project/iron-verdict-browser-fighting-game/","https://github.com/CptNope/Iron-Verdict"],"author":{"@type":"Organization","name":"Jeremy Anderson Tech","url":"https://jeremyanderson.tech/"}}</script>
+<script>if(self!==top||/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f4b733">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -64,6 +78,20 @@ header p{margin:0;font-weight:500;max-width:60ch}
   .pad .ab{grid-template-columns:repeat(2,56px)}
   .pad button{opacity:.78}.pad .ab button{height:56px}
 }
+html.embed,html.embed body{height:100%;overflow:hidden;background:#000}
+html.embed header,html.embed .cols,html.embed footer,html.embed .bar,html.embed .rot{display:none!important}
+html.embed .wrap{padding:0;max-width:none;height:100%}
+html.embed .cab{border-radius:0;padding:0;box-shadow:none;height:100%;display:grid;place-items:center;background:#000}
+html.embed .screen{width:min(100vw,177.78vh);height:auto;border-radius:0}
+html.embed .pad{position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px 12px;pointer-events:none;align-items:flex-end;z-index:5}
+html.embed .pad>*{pointer-events:auto}
+html.embed .pad .dp{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px)}
+html.embed .pad .ab{grid-template-columns:repeat(2,52px)}
+html.embed .pad button{opacity:.72}html.embed .pad .ab button{height:52px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;flex-basis:100%;font-weight:700;font-size:15px}
+.links a,footer a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+.links a:focus-visible,footer a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.links .don{color:var(--red)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
 .card{background:var(--panel);border:3px solid var(--line);border-radius:14px;padding:16px 18px}
 .card h2{font:400 22px/1.1 'Bungee',Impact,sans-serif;margin:0 0 10px}
@@ -82,6 +110,7 @@ footer{margin-top:22px;font-size:14px}
 <header>
   <h1>Iron <span>Verdict</span></h1>
   <p>A one-on-one vector fighter with a story for every fighter, a How to Play tutorial, ten original fighters and a boss, motion-input specials, a unique Overdrive super for each fighter, Arcade, Survival and online versus, and a finisher for the deciding round. Installable and playable offline.</p>
+  <nav class="links" aria-label="Iron Verdict links"><a class="don" href="https://cptnope.itch.io/iron-verdict/donate" target="_blank" rel="noopener">♥ Donate on itch.io</a><a href="https://cptnope.itch.io/iron-verdict" target="_blank" rel="noopener">Iron Verdict on itch.io</a><a href="https://jeremyanderson.tech/project/iron-verdict-browser-fighting-game/" target="_blank" rel="noopener">Iron Verdict on jeremyanderson.tech</a><a href="https://github.com/CptNope/Iron-Verdict" target="_blank" rel="noopener">Source on GitHub</a></nav>
 </header>
 
 <div class="cab">
@@ -170,7 +199,7 @@ footer{margin-top:22px;font-size:14px}
     <p class="note">Arcade: four CPU fights, then The Magistrate. Survival: one round per fight, your health carries over, and the boss shows up every fifth fight. Online: choose Online on the title menu, host a room and send the four-letter code to a friend, who picks Join. Team Battle: three fighters a side, and the winner of each bout stays in. Replays: your last five versus matches are saved and can be shared as a code. Clear Arcade to unlock The Magistrate, and clear it with a fighter for their gold colors (lock in with SP). Trials: five combo challenges per fighter. Press H on the select screen for any fighter's move list. Your best scores and finished trials are saved in this browser.</p>
   </section>
 </div>
-<footer>All characters, stages and effects are original and drawn in code. No images.</footer>
+<footer>All characters, stages and effects are original and drawn in code. No images. Iron Verdict is free; if you enjoy it, you can <a href="https://cptnope.itch.io/iron-verdict/donate" target="_blank" rel="noopener">donate on itch.io</a>. Made by <a href="https://jeremyanderson.tech/" target="_blank" rel="noopener">Jeremy Anderson Tech</a>; more games and projects at <a href="https://jeremyanderson.tech/projects/" target="_blank" rel="noopener">jeremyanderson.tech</a>.</footer>
 </div>
 
 <script>
